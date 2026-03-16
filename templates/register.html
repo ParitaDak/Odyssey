@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Join Hogwarts{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <h2 class="section-title platform-sign">Platform 9¾ · Join Hogwarts</h2>
+    <p class="auth-tagline">The Sorting Hat awaits</p>
+    <form action="{{ url_for('register') }}" method="post" class="auth-form">
+        <input type="text" name="username" placeholder="Choose your wizard name..." required minlength="3" autofocus class="form-input">
+        <input type="password" name="password" placeholder="Create a password..." required minlength="4" class="form-input">
+        <input type="password" name="confirm_password" placeholder="Confirm password..." required class="form-input">
+        <button type="submit" class="btn btn-primary btn-full">Get Sorted</button>
+    </form>
+    <p class="auth-switch">Already in the Map? <a href="{{ url_for('login') }}">Enter here</a></p>
+</section>
+{% endblock %}

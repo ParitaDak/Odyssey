@@ -1,0 +1,646 @@
+/* Odyssey – Full Map Illustration Theme */
+:root {
+    --parchment: #f4e9d8;
+    --parchment-dark: #e8dcc8;
+    --parchment-light: #faf5ed;
+    --parchment-overlay: rgba(244, 233, 216, 0.88);
+    --ink-dark: #2c2419;
+    --ink-muted: #5c5348;
+    --ink-light: #7a6f62;
+    --gold: #c9a227;
+    --gold-light: #e8d48b;
+    --gold-dark: #9a7b1a;
+    --gryffindor-red: #7f1d1d;
+    --gryffindor-gold: #b8860b;
+    --slytherin-green: #14532d;
+    --hufflepuff-yellow: #ca8a04;
+    --ravenclaw-blue: #1e3a5f;
+    --success: #2d5a3d;
+    --success-soft: rgba(45, 90, 61, 0.15);
+    --error: #8b2a2a;
+    --error-soft: rgba(139, 42, 42, 0.15);
+    --border: #d4c4a8;
+    --border-gold: rgba(201, 162, 39, 0.5);
+    --shadow-parchment: 0 4px 24px rgba(44, 36, 25, 0.15);
+    --font-display: "Cinzel", "Times New Roman", serif;
+    --font-script: "Cormorant Garamond", Georgia, serif;
+    --font-body: "Cormorant Garamond", Georgia, serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--parchment);
+    color: var(--ink-dark);
+    line-height: 1.7;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Full map illustration as background – parchment map with Hogwarts, footprints, characters */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    background: url("../images/marauders-map-bg.jpg") center center / cover no-repeat;
+    opacity: 0.35;
+}
+
+/* Overlay to keep content readable and warm */
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    background: linear-gradient(135deg, var(--parchment-overlay) 0%, rgba(248, 242, 232, 0.92) 50%, var(--parchment-overlay) 100%);
+}
+
+/* Ornate golden corner – top-left Celtic knot style */
+.app-wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem 3rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    border-left: 3px solid transparent;
+    border-right: 3px solid transparent;
+    border-image: linear-gradient(180deg, transparent 0%, var(--gold) 15%, var(--gold) 85%, transparent 100%) 1;
+}
+
+/* Top ornamental border – golden ribbon */
+.app-wrap::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--gold-dark), var(--gold), var(--gold-dark), transparent);
+    border-radius: 0 0 4px 4px;
+}
+
+/* Bottom ornamental border */
+.app-wrap::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 180px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--gold-dark), transparent);
+    opacity: 0.7;
+}
+
+/* Header – Platform 9¾ style */
+.header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    position: relative;
+}
+
+.header::before {
+    content: "◆ ◆ ◆";
+    display: block;
+    font-size: 0.5rem;
+    color: var(--gold);
+    letter-spacing: 0.8em;
+    margin-bottom: 0.75rem;
+}
+
+.header::after {
+    content: "";
+    display: block;
+    width: 100%;
+    max-width: 200px;
+    height: 2px;
+    margin: 1rem auto 0;
+    background: repeating-linear-gradient(90deg, var(--gold) 0, var(--gold) 4px, transparent 4px, transparent 8px);
+    opacity: 0.5;
+}
+
+.logo {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--ink-dark);
+    letter-spacing: 0.12em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-transform: uppercase;
+    text-shadow: 0 1px 2px rgba(255,255,255,0.5);
+}
+
+.logo-icon {
+    font-size: 1.8rem;
+    filter: drop-shadow(0 2px 4px rgba(201, 162, 39, 0.4));
+}
+
+.tagline {
+    color: var(--ink-muted);
+    font-size: 1.05rem;
+    margin-top: 0.5rem;
+    font-style: italic;
+    font-family: var(--font-script);
+}
+
+/* Flash messages */
+.flash-messages {
+    margin-bottom: 1.5rem;
+}
+
+.flash {
+    padding: 0.9rem 1.2rem;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    animation: scrollReveal 0.4s ease-out;
+    border: 1px solid var(--border);
+}
+
+@keyframes scrollReveal {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.flash-success {
+    background: var(--success-soft);
+    color: var(--success);
+    border-color: rgba(45, 90, 61, 0.3);
+}
+
+.flash-error {
+    background: var(--error-soft);
+    color: var(--error);
+    border-color: rgba(139, 42, 42, 0.3);
+}
+
+/* Main */
+.main {
+    flex: 1;
+}
+
+/* Footprint path divider – Map style */
+.footprint-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin: 1.5rem 0;
+}
+
+.footprint-divider span {
+    width: 8px;
+    height: 12px;
+    background: var(--ink-muted);
+    opacity: 0.4;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+}
+
+.footprint-divider span:nth-child(odd) {
+    transform: rotate(45deg) scaleX(-1);
+}
+
+/* Section titles – Platform 9¾ sign style (wrought-iron circular signs) */
+.section-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    color: var(--ink-dark);
+    margin-bottom: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    position: relative;
+}
+
+.section-title.platform-sign {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 1rem;
+    margin-bottom: 1.25rem;
+    background: linear-gradient(180deg, #2a2a2a 0%, #1a1a1a 100%);
+    border: 2px solid #444;
+    border-radius: 50px;
+    color: var(--parchment-light);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+.section-title.platform-sign::before {
+    content: "●";
+    font-size: 0.5rem;
+    color: var(--gold);
+}
+
+.section-title.platform-sign::after {
+    display: none;
+}
+
+/* Auth sections – Login & Register (same parchment theme) */
+.auth-section {
+    background: var(--parchment-light);
+    padding: 2.5rem 2rem;
+    border-radius: 4px;
+    border: 2px solid var(--border);
+    box-shadow: var(--shadow-parchment), inset 0 0 0 1px rgba(255,255,255,0.6);
+    margin-bottom: 2rem;
+    position: relative;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.auth-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gryffindor-red), var(--gold), var(--gold-dark));
+    border-radius: 4px 4px 0 0;
+}
+
+.auth-tagline {
+    color: var(--ink-muted);
+    font-style: italic;
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.auth-form .form-input {
+    width: 100%;
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 1.25rem;
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+}
+
+.auth-switch a {
+    color: var(--gold-dark);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-switch a:hover {
+    color: var(--gryffindor-red);
+    text-decoration: underline;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+.btn-sm {
+    font-size: 0.7rem;
+    padding: 0.4rem 0.8rem;
+}
+
+.header-nav {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.wizard-name {
+    font-size: 0.9rem;
+    color: var(--ink-muted);
+    font-style: italic;
+}
+
+/* Form sections – scroll / spellbook pages on the map */
+.add-note-section,
+.edit-note-section {
+    background: var(--parchment-light);
+    padding: 2rem;
+    border-radius: 4px;
+    border: 2px solid var(--border);
+    box-shadow: var(--shadow-parchment), inset 0 0 0 1px rgba(255,255,255,0.6);
+    margin-bottom: 2rem;
+    position: relative;
+    transition: box-shadow 0.3s ease;
+}
+
+.add-note-section::before,
+.edit-note-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gryffindor-red), var(--gold), var(--gold-dark));
+    border-radius: 4px 4px 0 0;
+}
+
+.add-note-section:hover,
+.edit-note-section:hover {
+    box-shadow: 0 8px 32px rgba(44, 36, 25, 0.18);
+}
+
+.note-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+}
+
+.form-input {
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    padding: 0.9rem 1.2rem;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    background: var(--parchment);
+    color: var(--ink-dark);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-input:hover {
+    border-color: var(--gold);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--gold-dark);
+    box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.25);
+}
+
+.form-input::placeholder {
+    color: var(--ink-light);
+    font-style: italic;
+}
+
+.form-title { font-weight: 600; }
+
+.form-content {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+/* Buttons – wrought iron & gold */
+.btn {
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.7rem 1.4rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--gryffindor-gold) 0%, var(--gold-dark) 100%);
+    color: var(--parchment-light);
+    box-shadow: 0 3px 14px rgba(154, 123, 26, 0.4);
+    border: 1px solid rgba(232, 212, 139, 0.5);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(154, 123, 26, 0.5);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--ink-muted);
+    border: 1.5px solid var(--border);
+}
+
+.btn-secondary:hover {
+    background: var(--parchment-dark);
+    color: var(--ink-dark);
+    border-color: var(--gold);
+}
+
+.btn-edit {
+    background: linear-gradient(135deg, var(--ravenclaw-blue) 0%, #152a47 100%);
+    color: var(--parchment-light);
+    font-size: 0.75rem;
+    padding: 0.5rem 1rem;
+}
+
+.btn-edit:hover {
+    transform: translateY(-1px);
+}
+
+.btn-delete {
+    background: transparent;
+    color: var(--gryffindor-red);
+    font-size: 0.75rem;
+    padding: 0.5rem 1rem;
+    border: 1.5px solid rgba(127, 29, 29, 0.5);
+}
+
+.btn-delete:hover {
+    background: var(--error-soft);
+}
+
+/* Note cards – scrolls on the map with Gryffindor stripe */
+.notes-section {
+    margin-top: 0.5rem;
+}
+
+.notes-grid {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.note-card {
+    position: relative;
+    background: var(--parchment-light);
+    padding: 1.5rem 1.5rem 1.5rem 2rem;
+    border-radius: 4px;
+    border: 1.5px solid var(--border);
+    box-shadow: var(--shadow-parchment);
+    transition: all 0.3s ease;
+    animation: parchmentReveal 0.5s ease-out both;
+}
+
+.note-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--gryffindor-gold), var(--gryffindor-red));
+    border-radius: 4px 0 0 4px;
+}
+
+.notes-grid .note-card:nth-child(1) { animation-delay: 0.05s; }
+.notes-grid .note-card:nth-child(2) { animation-delay: 0.1s; }
+.notes-grid .note-card:nth-child(3) { animation-delay: 0.15s; }
+.notes-grid .note-card:nth-child(4) { animation-delay: 0.2s; }
+.notes-grid .note-card:nth-child(5) { animation-delay: 0.25s; }
+.notes-grid .note-card:nth-child(n+6) { animation-delay: 0.3s; }
+
+@keyframes parchmentReveal {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.note-card:hover {
+    box-shadow: 0 8px 30px rgba(44, 36, 25, 0.18);
+    transform: translateY(-2px);
+    border-color: var(--border-gold);
+}
+
+.note-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 0.6rem;
+}
+
+.note-title {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--ink-dark);
+    flex: 1;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+}
+
+.note-date {
+    font-size: 0.75rem;
+    color: var(--ink-light);
+    white-space: nowrap;
+    font-style: italic;
+}
+
+.note-content {
+    color: var(--ink-muted);
+    font-size: 1rem;
+    margin-bottom: 1.25rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+    line-height: 1.7;
+}
+
+.note-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.delete-form {
+    display: inline;
+}
+
+/* Empty state – journey begins */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: var(--parchment-light);
+    border-radius: 4px;
+    border: 2px dashed var(--border);
+    color: var(--ink-muted);
+    animation: parchmentReveal 0.5s ease-out;
+}
+
+.empty-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.8;
+}
+
+.empty-state p:last-child {
+    font-size: 1.05rem;
+    font-style: italic;
+}
+
+/* Footer – Mischief Managed */
+.footer {
+    text-align: center;
+    padding: 2.5rem 0 0.5rem;
+    font-size: 0.85rem;
+    color: var(--ink-light);
+    font-style: italic;
+}
+
+.footer::before {
+    content: "◆  ◆  ◆";
+    display: block;
+    font-size: 0.5rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.3em;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .app-wrap {
+        padding: 1.5rem 1rem 2rem;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+        letter-spacing: 0.08em;
+    }
+
+    .logo-icon {
+        font-size: 1.4rem;
+    }
+
+    .add-note-section,
+    .edit-note-section {
+        padding: 1.5rem;
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+    }
+
+    .note-card {
+        padding: 1.25rem 1.25rem 1.25rem 1.75rem;
+    }
+}

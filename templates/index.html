@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<section class="add-note-section">
+    <h2 class="section-title platform-sign">Platform · New Scroll</h2>
+    <form action="{{ url_for('add_note') }}" method="post" class="note-form">
+        <input type="text" name="title" placeholder="Scroll title..." required maxlength="200" class="form-input form-title">
+        <textarea name="content" placeholder="Inscribe your thoughts here..." rows="4" class="form-input form-content"></textarea>
+        <button type="submit" class="btn btn-primary">Save Scroll</button>
+    </form>
+</section>
+
+<div class="footprint-divider">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+</div>
+<section class="notes-section">
+    <h2 class="section-title platform-sign">Platform · Your Scrolls</h2>
+    {% if notes %}
+        <div class="notes-grid">
+            {% for note in notes %}
+                <article class="note-card">
+                    <div class="note-card-header">
+                        <h3 class="note-title">{{ note.title }}</h3>
+                        <span class="note-date">{{ note.created_at }}</span>
+                    </div>
+                    {% if note.content %}
+                        <p class="note-content">{{ note.content }}</p>
+                    {% endif %}
+                    <div class="note-actions">
+                        <a href="{{ url_for('edit_note', note_id=note.id) }}" class="btn btn-edit">Rewrite</a>
+                        <form action="{{ url_for('delete_note', note_id=note.id) }}" method="post" class="delete-form" onsubmit="return confirm('Incinerate this scroll?');">
+                            <button type="submit" class="btn btn-delete">Incinerate</button>
+                        </form>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p class="empty-icon">📜</p>
+            <p>No scrolls yet. Inscribe your first spell or thought above!</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Enter the Map{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <h2 class="section-title platform-sign">Authenticity</h2>
+    <p class="auth-tagline">I solemnly swear I am up to no good</p>
+    <form action="{{ url_for('login') }}" method="post" class="auth-form">
+        <input type="text" name="username" placeholder="Wizard name..." required autofocus class="form-input">
+        <input type="password" name="password" placeholder="Password (incantation)..." required class="form-input">
+        <button type="submit" class="btn btn-primary btn-full">Reveal the Map</button>
+    </form>
+    <p class="auth-switch"><a href="{{ url_for('register') }}">Make your own journey and write your own story.</a></p>
+</section>
+{% endblock %}

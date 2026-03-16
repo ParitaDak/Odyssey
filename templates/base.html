@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Notes{% endblock %} · Odyssey</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-wrap">
+        <header class="header">
+            {% if session.get('username') %}
+            <nav class="header-nav">
+                <span class="wizard-name">Wizard {{ session.username }}</span>
+                <a href="{{ url_for('logout') }}" class="btn btn-secondary btn-sm">Leave Map</a>
+            </nav>
+            {% endif %}
+            <h1 class="logo">
+                <span class="logo-icon">🪄</span>
+                Odyssey
+            </h1>
+            <p class="tagline">I solemnly swear I am up to no good</p>
+        </header>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <main class="main">
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="footer">
+            <p>Odyssey · Made with care</p>
+        </footer>
+    </div>
+</body>
+</html>
